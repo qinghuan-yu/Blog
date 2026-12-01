@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 332" role="img" aria-labelledby="title desc" data-layout="compact">
+  <title id="title">LOAD 与后一条 ADD 的转发时机</title>
+  <desc id="desc">LOAD 第三拍算地址，第四拍末读到 42。ADD 第四拍留在译码阶段，第五拍通过转发在执行阶段用到 42。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0d9488"/>
+    </marker>
+  </defs>
+  <g font-family="Georgia, Noto Serif SC, Songti SC, SimSun, serif" text-anchor="middle" fill="#243247" font-size="24">
+    <text x="320" y="38" font-size="28" font-weight="600">LOAD 与后一条 ADD 的转发时机</text>
+    <g fill="#475569">
+      <text x="172" y="88">第 3 拍</text>
+      <text x="348" y="88">第 4 拍</text>
+      <text x="524" y="88">第 5 拍</text>
+    </g>
+    <g stroke="#94a3b8" stroke-width="2" fill="#f1f5f9">
+      <rect x="94" y="105" width="156" height="74" rx="8"/>
+      <rect x="446" y="105" width="156" height="74" rx="8"/>
+      <rect x="94" y="236" width="156" height="74" rx="8"/>
+    </g>
+    <rect x="270" y="105" width="156" height="74" rx="8" fill="#e8f5f3" stroke="#0d9488" stroke-width="2"/>
+    <rect x="270" y="236" width="156" height="74" rx="8" fill="#fff7e6" stroke="#a16207" stroke-width="2"/>
+    <rect x="446" y="236" width="156" height="74" rx="8" fill="#e8f5f3" stroke="#0d9488" stroke-width="2"/>
+    <text x="48" y="151" font-weight="600">LOAD</text>
+    <text x="48" y="282" font-weight="600">ADD</text>
+    <text x="172" y="134">EX</text>
+    <text x="172" y="164">算地址</text>
+    <text x="348" y="134">MEM</text>
+    <text x="348" y="164">拍末读到 42</text>
+    <text x="524" y="134">WB</text>
+    <text x="524" y="164">写回寄存器</text>
+    <text x="172" y="265">ID</text>
+    <text x="172" y="295">译码</text>
+    <text x="348" y="265">停一拍</text>
+    <text x="348" y="295">留在 ID</text>
+    <text x="524" y="265">EX</text>
+    <text x="524" y="295">使用 42</text>
+    <path d="M348 179 V206 H524 V234" fill="none" stroke="#0d9488" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="427" y="200" fill="#0d766e">转发</text>
+  </g>
+</svg>
