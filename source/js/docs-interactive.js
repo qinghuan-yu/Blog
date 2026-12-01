@@ -167,7 +167,7 @@
       }
 
       var link = document.createElement("a");
-      link.href = "#" + heading.id;
+      link.href = "#" + encodeURIComponent(heading.id);
       link.textContent = heading.textContent;
       if (heading.tagName.toLowerCase() === "h3") {
         link.classList.add("lv3");
@@ -180,6 +180,26 @@
       node.remove();
     });
 
+    tocRoot.addEventListener("click", function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+        return;
+      }
+
+      var link = event.target.closest("a");
+      var heading = headings[links.indexOf(link)];
+      if (!heading) {
+        return;
+      }
+
+      event.preventDefault();
+      window.history.replaceState(window.history.state, "", link.href);
+      if (!heading.hasAttribute("tabindex")) {
+        heading.tabIndex = -1;
+      }
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView();
+    });
+
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -188,8 +208,8 @@
           }
 
           var activeLink = null;
-          links.forEach(function (link) {
-            var isActive = link.getAttribute("href") === "#" + entry.target.id;
+          links.forEach(function (link, index) {
+            var isActive = headings[index] === entry.target;
             link.classList.toggle("is-active", isActive);
             if (isActive) {
               activeLink = link;
