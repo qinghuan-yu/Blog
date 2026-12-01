@@ -54,28 +54,6 @@ test('独立 SVG 的后备字体与正文衬线字体一致', () => {
   }
 });
 
-test('三张试作图各嵌入一次，紧凑布局使用同一字号下限与可编辑文字', () => {
-  const diagrams = [
-    ['OS笔记', 'operating-system/process-states.svg'],
-    ['OS笔记', 'operating-system/race-condition-interleaving.svg'],
-    ['数据库笔记', 'database/er-to-relational-tables.svg'],
-  ];
-  for (const [post, filename] of diagrams) {
-    const source = fs.readFileSync(path.join('source/_posts', post + '.md'), 'utf8');
-    const url = '/images/notes/' + filename;
-    assert.equal(source.split('](' + url + ')').length - 1, 1, filename);
-    const svg = fs.readFileSync(path.join('source', url), 'utf8');
-    assert.match(svg, /viewBox="0 0 640 \d+"/);
-    assert.match(svg, /data-layout="compact"/);
-    assert.match(svg, /<title\b[^>]*>[^<]+<\/title>/);
-    assert.match(svg, /<desc\b[^>]*>[^<]+<\/desc>/);
-    assert.doesNotMatch(svg, /<(?:script|image|foreignObject)\b|\bhref=/i);
-    const labels = [...svg.matchAll(/<text\b[^>]*font-size="([\d.]+)"[^>]*>[^<]+<\/text>/g)];
-    assert.ok(labels.length > 10, filename + ' 应保留可编辑文字');
-    for (const label of labels) assert.ok(Number(label[1]) >= 24, filename + ' 的文字不得过小');
-  }
-});
-
 test('全部紧凑图保留可访问描述、可编辑文字与手机字号', () => {
   for (const dir of fs.readdirSync('source/images/notes')) {
     const folder = path.join('source/images/notes', dir);
